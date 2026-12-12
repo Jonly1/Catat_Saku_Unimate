@@ -1,0 +1,30 @@
+/* Mode gelap. */
+/* Mode gelap */
+:root[data-theme=dark]{color-scheme:dark;--ink:#F1F0F8;--mut:#A5A3BA;--bg:#14131B;--lav:#0D0C12;--card:#201F2B;--line:#373549;--dark:#6C5CE7}
+[data-theme=dark] :is(.round,input:not([type=checkbox]):not([type=range]),select,.item,.panel,.col-form,.seg,.pill,.quick button,.btn.ghost,.btn.danger,.cat,.sheet,.ask,.login .card){background-color:var(--card);color:var(--ink)}
+[data-theme=dark] .col-form :is(input:not([type=checkbox]),.quick button,.pill),[data-theme=dark] .panel :is(input:not([type=checkbox]):not([type=range]),.pill,.btn.ghost){background-color:var(--bg)}
+[data-theme=dark] :is(.pill.on,.col-form .pill.on){background:var(--dark);border-color:var(--dark);color:#fff}
+[data-theme=dark] .seg button.on{background:var(--dark);color:#fff}
+[data-theme=dark] input[type=range]{background:none}
+[data-theme=dark] .chk input{background-color:var(--line)}
+[data-theme=dark] .chk input:checked{background-color:var(--dark)}
+[data-theme=dark] #amt{background:var(--bg);color:var(--ink)}
+[data-theme=dark] .tile{color:var(--ink)}
+[data-theme=dark] .tile.on{background:color-mix(in srgb,var(--cc) 28%,var(--card))}
+[data-theme=dark] .dot{background:color-mix(in srgb,var(--cc,#999) 30%,var(--card))}
+[data-theme=dark] .btn.danger{color:#FF8DA8;border-color:#6B2C40}
+[data-theme=dark] .mini{color:#B3A7FF}
+[data-theme=dark] .mini.del{color:#FF8DA8}
+[data-theme=dark] .item .r.in{color:#7EE0A0}
+[data-theme=dark] :is(.alert.warn,.preview.bad){background:#3D1824;color:#FFC2D0}
+[data-theme=dark] .preview.ok{background:#153324;color:#A8EBC0}
+[data-theme=dark] :is(.hero,.stat){color:#16151F}
+[data-theme=dark] .hero{filter:saturate(.9) brightness(.92)}
+[data-theme=dark] .nav{background:#262534}
+[data-theme=dark] .toast{background:#F1F0F8;color:#16151F}
+[data-theme=dark] .toast button{background:#6C5CE7;color:#fff}
+[data-theme=dark] .login{background:linear-gradient(160deg,#35285F,#14131B 60%,#3A2A18)}
+[data-theme=dark] .login .sub{color:#CFC9EE}
+.ring div{color:#16151F}.ring small{color:#55536A}
+.round{font-size:1.3rem}
+.login .round{position:absolute;top:18px;right:18px;width:50px;max-width:50px}

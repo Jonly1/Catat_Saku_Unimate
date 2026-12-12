@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E7DFFF">
+<title>CatatSaku – Pencatat Uang Saku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+<script src="js/theme-init.js"></script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/nav-modal.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/click-fx.css">
+<link rel="stylesheet" href="css/desktop.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/dark.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <div class="login" id="login">
+    <button type="button" class="round theme-btn" onclick="toggleTheme()"></button>
+    <div>
+      <svg viewBox="0 0 160 150" width="110" aria-hidden="true">
+        <defs>
+          <linearGradient id="lo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC15E"/><stop offset="1" stop-color="#F08A1C"/></linearGradient>
+          <linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58666F"/><stop offset="1" stop-color="#2A353D"/></linearGradient>
+        </defs>
+        <rect x="82" y="8" width="62" height="42" rx="18" fill="url(#lo)"/><ellipse cx="108" cy="29" rx="9" ry="13" fill="#B84A12"/>
+        <rect x="14" y="50" width="56" height="50" rx="16" fill="url(#ld)"/><ellipse cx="30" cy="75" rx="9" ry="15" fill="#1C252B"/>
+        <circle cx="118" cy="96" r="20" fill="none" stroke="#F7D63A" stroke-width="10"/>
+      </svg>
+      <h1>CatatSaku</h1>
+      <p class="sub">Catat pengeluaran harian dengan cepat dan mudah.</p>
+    </div>
+    <form class="card f" id="loginForm" onsubmit="doAuth(event)" novalidate>
+      <div class="seg" id="authTabs" role="tablist">
+        <button type="button" role="tab" data-m="masuk" class="on" aria-selected="true" onclick="setMode('masuk')">Masuk</button>
+        <button type="button" role="tab" data-m="daftar" aria-selected="false" onclick="setMode('daftar')">Daftar</button>
+      </div>
+      <div class="f" id="signupOnly" hidden>
+        <div><label for="lName">Nama Lengkap</label><input id="lName" maxlength="80" placeholder="Masukkan nama lengkap" autocomplete="name"></div>
+        <div><label for="lNim">NIM Mahasiswa</label><input id="lNim" maxlength="30" placeholder="Masukkan NIM" autocomplete="off"></div>
+      </div>
+      <div><label for="lEmail">Email</label><input id="lEmail" type="email" required placeholder="nama@email.com" autocomplete="email" inputmode="email"></div>
+      <div><label for="lPass">Kata sandi</label><input id="lPass" type="password" required placeholder="Minimal 8 karakter" autocomplete="current-password"></div>
+      <button class="btn" id="authBtn" type="submit">Masuk</button>
+      <button class="link" id="forgotBtn" type="button" onclick="forgot()">Lupa kata sandi?</button>
+      <div class="or"><span>atau</span></div>
+      <button class="btn ghost gbtn" type="button" onclick="googleLogin()">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Lanjut dengan Google
+      </button>
+      <p class="note authmsg" id="authMsg" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <main class="scroll" id="scroll">
+    <div id="content">
+    <section class="tab" id="t-catat"></section>
+    <section class="tab hidden" id="t-riwayat"></section>
+    <section class="tab hidden" id="t-ringkas"></section>
+    <section class="tab hidden" id="t-atur"></section>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Navigasi utama">
+    <button data-t="catat" class="on" aria-label="Catat" title="Catat" onclick="go('catat')"></button>
+    <button data-t="riwayat" aria-label="Riwayat" title="Riwayat" onclick="go('riwayat')"></button>
+    <button data-t="ringkas" aria-label="Ringkasan" title="Ringkasan" onclick="go('ringkas')"></button>
+    <button data-t="atur" aria-label="Pengaturan" title="Pengaturan" onclick="go('atur')"></button>
+  </nav>
+
+  <dialog class="ask" id="ask" aria-labelledby="askTitle" aria-describedby="askMsg" onclick="if(event.target===this)this.close()">
+    <div class="ic" id="askIcon" aria-hidden="true"></div>
+    <h3 id="askTitle"></h3>
+    <p id="askMsg"></p>
+    <form method="dialog"><button value="" autofocus>Batal</button><button class="yes" id="askYes" value="ya"></button></form>
+  </dialog>
+
+  <div class="modal hidden" id="m-profile" onclick="if(event.target===this)closeModal('m-profile')"><div class="sheet" data-lenis-prevent>
+    <div class="hd"><h3>Profil saya</h3><button class="x" type="button" onclick="closeModal('m-profile')" aria-label="Tutup">✕</button></div>
+    <form class="f" onsubmit="saveProfile(event)">
+      <div><label for="pfEmail">Email</label><input id="pfEmail" disabled autocomplete="off"></div>
+      <div><label for="pfName">Nama lengkap</label><input id="pfName" required maxlength="80" autocomplete="off"></div>
+      <div><label for="pfNim">NIM</label><input id="pfNim" required maxlength="30" autocomplete="off"></div>
+      <button class="btn" type="submit">Simpan profil</button>
+      <button class="btn danger" type="button" onclick="logout()" style="margin:0">Keluar akun</button>
+    </form>
+  </div></div>
+
+  <div class="modal hidden" id="m-newpass"><div class="sheet" data-lenis-prevent>
+    <div class="hd"><h3>Kata sandi baru</h3><button class="x" type="button" onclick="closeModal('m-newpass')" aria-label="Tutup">✕</button></div>
+    <form class="f" onsubmit="saveNewPass(event)">
+      <div><label for="npPass">Kata sandi baru</label><input id="npPass" type="password" required placeholder="Minimal 8 karakter" autocomplete="new-password"></div>
+      <button class="btn" type="submit">Simpan kata sandi</button>
+    </form>
+  </div></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/state.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/components.js"></script>
+<script src="js/page-catat.js"></script>
+<script src="js/page-riwayat.js"></script>
+<script src="js/page-ringkasan.js"></script>
+<script src="js/page-pengaturan.js"></script>
+<script src="js/reminder.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
