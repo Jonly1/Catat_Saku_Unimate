@@ -1,7 +1,5 @@
 'use strict';
-/* Mode terang/gelap. */
 
-/* ---------- Tema ---------- */
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 const themeIcon = () => isDark() ? '☀️' : '🌙';
 function paintTheme(){
