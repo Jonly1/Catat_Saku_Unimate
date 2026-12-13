@@ -1,10 +1,8 @@
 'use strict';
-/* Ekspor Excel (.xlsx) berwarna. CSV tidak bisa menyimpan warna atau lebar kolom, jadi dipakai ExcelJS. */
 
 const XLSX_LIB = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
 let xlsxBusy = false;
 
-// pustaka baru diunduh saat tombol ditekan, supaya aplikasi tetap ringan
 function loadExcelJS(){
   if (window.ExcelJS) return Promise.resolve();
   return new Promise((ok, fail) => {
@@ -44,14 +42,12 @@ function buatExcel(ExcelJS, money, user){
   const wb = new ExcelJS.Workbook();
   const sub = [user.name, user.nim, 'Diekspor ' + fmtDate(iso(new Date()))].filter(Boolean).join('  •  ');
 
-  /* Lembar 1: semua transaksi. Baris 4-7 ringkasan, baris 9 kepala tabel. */
   const H = 9, awal = H + 1, akhir = H + data.length;
   const ws = wb.addWorksheet('Transaksi', { views:[{ state:'frozen', ySplit:H, showGridLines:false }], pageSetup:{ ...cetak, printTitlesRow:`${H}:${H}` } });
   [7, 26, 16, 28, 20, 20].forEach((w, i) => ws.getColumn(i + 1).width = w);
   judul(ws, 'Laporan Keuangan CatatSaku', sub, 6);
 
   const masuk = sumA(data.filter(isIn)), keluar = sumA(data.filter(t => !isIn(t)));
-  // uang saku berlaku per periode, jadi selisihnya hanya memakai pengeluaran periode yang sedang berjalan
   const p = period(iso(new Date()), money), ini = inPeriod(data, p);
   const sisa = money.budget + sumA(ini.filter(isIn)) - sumA(ini.filter(t => !isIn(t)));
   const tgl = x => `DATE(${x.split('-').map(Number).join(',')})`, kolB = `B${awal}:B${akhir}`;
@@ -88,7 +84,6 @@ function buatExcel(ExcelJS, money, user){
   });
   ws.autoFilter = { from:{ row:H, column:1 }, to:{ row:akhir, column:6 } };
 
-  /* Lembar 2: jumlah per kategori */
   const rk = wb.addWorksheet('Per Kategori', { views:[{ state:'frozen', ySplit:4, showGridLines:false }], pageSetup:cetak });
   [30, 22, 20, 20].forEach((w, i) => rk.getColumn(i + 1).width = w);
   judul(rk, 'Ringkasan per Kategori', sub, 4);
