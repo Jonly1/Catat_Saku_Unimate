@@ -1,5 +1,3 @@
-/* Mode gelap. */
-/* Mode gelap */
 :root[data-theme=dark]{color-scheme:dark;--ink:#F1F0F8;--mut:#A5A3BA;--bg:#14131B;--lav:#0D0C12;--card:#201F2B;--line:#373549;--dark:#6C5CE7}
 [data-theme=dark] :is(.round,input:not([type=checkbox]):not([type=range]),select,.item,.panel,.col-form,.seg,.pill,.quick button,.btn.ghost,.btn.danger,.cat,.sheet,.ask,.login .card){background-color:var(--card);color:var(--ink)}
 [data-theme=dark] .col-form :is(input:not([type=checkbox]),.quick button,.pill),[data-theme=dark] .panel :is(input:not([type=checkbox]):not([type=range]),.pill,.btn.ghost){background-color:var(--bg)}
