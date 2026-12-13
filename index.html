@@ -116,6 +116,8 @@
       <div class="wic" aria-hidden="true">⚠️</div>
       <h2 id="wTitle"></h2>
       <p id="wMsg"></p>
+      <label class="wvol"><span aria-hidden="true">🔊</span><input id="wVol" type="range" min="0" max="100" step="5" aria-label="Volume suara peringatan" oninput="onVol(this.value)" onchange="previewVol()"></label>
+      <p class="whint">Suara dan getar berbunyi terus sampai kamu menekan Mengerti.</p>
       <button class="btn" id="wOk" type="button" onclick="closeWarn()">Mengerti</button>
     </div>
   </div>
