@@ -1,7 +1,5 @@
 'use strict';
-/* Halaman Catat. */
 
-/* ---------- CATAT ---------- */
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return iso(d); };
 function renderCatat(){
   const M = S.money, k = stats(), has = M.budget > 0, today = iso(new Date()), d = U.date || today;
