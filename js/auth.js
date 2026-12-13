@@ -1,7 +1,5 @@
 'use strict';
-/* Login, daftar, Google, lupa kata sandi, sesi, profil, impor data lama. */
 
-/* ---------- Sesi & login ---------- */
 let starting = false, mode = 'masuk', view = 'login', recovering = false, pending = null;
 const back = () => location.protocol === 'file:' ? undefined : location.origin + location.pathname;
 const NO_CFG = 'Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian KONFIGURASI SUPABASE pada file ini.';
@@ -9,8 +7,6 @@ const NO_CFG = 'Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON
 function authMsg(t, ok){ $$('.authmsg').forEach(e => { e.textContent = t || ''; e.className = 'note authmsg' + (t ? (ok ? ' ok' : ' bad') : ''); }); }
 function setAuthBusy(b){ $$('.login form button').forEach(x => x.disabled = b); }
 
-// Layar login punya empat halaman: 'login', 'reset' (lupa kata sandi), 'newpass' (kata sandi baru dari tautan email),
-// 'lengkapi' (wajib isi nama + NIM sebelum akun bisa dipakai)
 function showView(v){
   view = v;
   $('#loginForm').hidden = v !== 'login';
@@ -23,7 +19,6 @@ function showView(v){
   if (v === 'lengkapi') setTimeout(() => ($('#cName').value ? $('#cNim') : $('#cName')).focus(), 50);
 }
 
-// Aturan data pendaftaran (dipakai saat daftar, melengkapi akun, dan ubah profil)
 const cleanName = s => s.trim().replace(/\s+/g, ' ');
 function validProfile(name, nim){
   if (name.length < 3) return 'Nama lengkap minimal 3 huruf.';
@@ -44,7 +39,7 @@ function setMode(m){
   authMsg('');
 }
 function authErr(e){
-  console.error('Auth error:', e); // detail asli untuk debugging (F12 > Console)
+  console.error('Auth error:', e); 
   const m = String(e && e.message || '').toLowerCase();
   if (m.includes('error sending') || m.includes('smtp') || (e && e.code === 'unexpected_failure')) return 'Server gagal mengirim email. Cek pengaturan SMTP di Supabase (username, SMTP key, dan alamat pengirim).';
   if (m.includes('invalid login')) return 'Email atau kata sandi salah. Belum punya akun? Pilih tab "Daftar" dulu.';
@@ -75,7 +70,7 @@ async function doAuth(e){
     if (error){ setAuthBusy(false); return authMsg(authErr(error)); }
     if (data.user && data.user.identities && !data.user.identities.length){ setAuthBusy(false); return authMsg('Email ini sudah terdaftar. Silakan masuk.'); }
     if (!data.session){ setAuthBusy(false); setMode('masuk'); authMsg('Pendaftaran berhasil. Klik tautan konfirmasi di emailmu, lalu masuk.', true); }
-    return; // kalau langsung dapat sesi, onAuthStateChange yang melanjutkan
+    return; 
   }
   setAuthBusy(true); authMsg('');
   const { error } = await sb.auth.signInWithPassword({ email, password:pass });
@@ -118,12 +113,11 @@ async function cancelRecovery(){
 
 async function startSession(user){
   if (starting || uid === user.id) return;
-  if (pending && pending.user.id === user.id) return; // sedang di halaman "Lengkapi akun"
+  if (pending && pending.user.id === user.id) return; 
   starting = true; setAuthBusy(true); authMsg('Memuat data…', true);
   try {
     const { next, hasSet, rowStale } = await loadAll(user);
     if (!next.user.complete){
-      // Akun belum terdaftar lengkap (mis. baru pertama kali login Google): tahan di layar login sampai nama + NIM diisi
       pending = { user, next, hasSet };
       showView('lengkapi');
       $('#cName').value = next.user.prefName || '';
@@ -199,7 +193,6 @@ async function saveProfile(e){
   S.user = { ...S.user, name, nim, complete:true }; closeModal('m-profile'); refresh(); toast('Profil diperbarui.');
 }
 
-// Data dari versi lama (disimpan di peramban) bisa dipindah ke akun, sekali saja
 async function offerImport(){
   let old; try { old = JSON.parse(localStorage.getItem(LEGACY)); } catch(e){ return; }
   const m = old && old.money;
