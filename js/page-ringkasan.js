@@ -1,7 +1,5 @@
 'use strict';
-/* Halaman Ringkasan. */
 
-/* ---------- RINGKASAN ---------- */
 function renderRingkas(){
   const k = stats(), g = {};
   k.out.forEach(t => g[t.c] = (g[t.c] || 0) + t.a);
