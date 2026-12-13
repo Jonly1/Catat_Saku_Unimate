@@ -1,7 +1,5 @@
 'use strict';
-/* Sinkronisasi data ke/dari database Supabase. */
 
-/* ---------- Sinkronisasi ke Supabase ---------- */
 const sync = { tx:new Map(), set:'', busy:false, again:false, fail:false, retry:null };
 const snapTx = t => JSON.stringify([t.a, t.c, t.d, t.type]);
 const setRow = () => { const M = S.money; return { budget:M.budget, reset_day:M.resetDay, thr:M.thr, remind:M.remind, daily_lock:M.lock, daily_limit:M.limit, custom:M.custom, last_cat:M.last }; };
@@ -9,7 +7,6 @@ const txRow = (t, u) => ({ user_id:u, id:t.id, type:t.type, category:t.c, amount
 const chunk = (a, n) => { const r = []; for (let i = 0; i < a.length; i += n) r.push(a.slice(i, i + n)); return r; };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-// Dipanggil di semua tempat yang dulu menyimpan ke localStorage. Hanya mengirim yang berubah.
 function save(){ if (uid) flush(); }
 
 async function flush(){
@@ -71,7 +68,6 @@ async function loadAll(user){
   const email = user.email || '';
   const realName = (pf.data?.name || meta.name || meta.full_name || '').trim();
   const nim = (pf.data?.nim || meta.nim || '').trim();
-  // "lengkap" = nama asli dan NIM sudah terisi. Akun Google baru belum punya NIM, jadi wajib melengkapi dulu.
   next.user = { email, name:realName || email.split('@')[0] || 'Mahasiswa', nim, complete:!!(realName && nim), prefName:realName };
   if (s) Object.assign(next.money, { budget:+s.budget, resetDay:+s.reset_day, thr:+s.thr, remind:s.remind || '19:00', lock:!!s.daily_lock, limit:+s.daily_limit, custom:Array.isArray(s.custom) ? s.custom : [], last:s.last_cat || BASE[0] });
   next.money.tx = rows.map(r => ({ id:Number(r.id), type:r.type, c:r.category, a:Number(r.amount), d:r.tx_date }));
