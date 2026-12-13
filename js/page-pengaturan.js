@@ -30,8 +30,9 @@ function renderAtur(){
       <div><label for="sT">Ingatkan saat sisa saldo tinggal <b id="tv">${M.thr}%</b></label><input id="sT" type="range" min="1" max="100" value="${M.thr}" oninput="document.getElementById('tv').textContent=this.value+'%'"></div>
       <div><label for="sR">Jam pengingat harian</label><input id="sR" type="time" value="${esc(M.remind)}"></div>
       <label class="chk"><span>🔔 Notifikasi peringatan<small id="nSub">${notifSub()}</small></span><input id="sN" type="checkbox" role="switch" onchange="toggleNotif(this)" ${notifOn() ? 'checked' : ''}></label>
+      <div><label for="sV">Volume suara peringatan <b id="vv">${volLabel()}</b></label><input id="sV" type="range" min="0" max="100" step="5" value="${getVol()}" oninput="onVol(this.value)" onchange="previewVol()"></div>
       <button class="btn ghost" type="button" onclick="testWarn()">🔊 Tes peringatan dan suara</button>
-      <p class="note">Saklar ini langsung berlaku di perangkat ini, tanpa menunggu tombol Simpan. Suara baru bisa bunyi setelah kamu menyentuh halaman ini sekali.</p>
+      <p class="note">Saklar dan volume langsung berlaku di perangkat ini, tanpa menunggu tombol Simpan. Saat peringatan muncul, suara dan getar berbunyi terus sampai kamu menekan Mengerti. Suara baru bisa bunyi setelah kamu menyentuh halaman ini sekali.</p>
     </div>
     <button class="btn" type="submit">Simpan pengaturan</button></form>
     <button class="btn ghost" onclick="exportCsv()">📄 Ekspor CSV</button>
