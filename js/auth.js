@@ -29,7 +29,9 @@ function setMode(m){
   authMsg('');
 }
 function authErr(e){
+  console.error('Auth error:', e); // detail asli untuk debugging (F12 > Console)
   const m = String(e && e.message || '').toLowerCase();
+  if (m.includes('error sending') || m.includes('smtp') || (e && e.code === 'unexpected_failure')) return 'Server gagal mengirim email. Cek pengaturan SMTP di Supabase (username, SMTP key, dan alamat pengirim).';
   if (m.includes('invalid login')) return 'Email atau kata sandi salah.';
   if (m.includes('not confirmed')) return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
   if (m.includes('different from the old')) return 'Kata sandi baru harus berbeda dari yang lama.';
