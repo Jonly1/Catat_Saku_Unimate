@@ -39,28 +39,40 @@ function kepala(ws, baris, nama){
 }
 const cetak = { paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:0 };
 
-function buatExcel(ExcelJS, tx, user){
-  const data = tx.slice().sort((a,b) => a.d.localeCompare(b.d));
+function buatExcel(ExcelJS, money, user){
+  const tx = money.tx, data = tx.slice().sort((a,b) => a.d.localeCompare(b.d));
   const wb = new ExcelJS.Workbook();
   const sub = [user.name, user.nim, 'Diekspor ' + fmtDate(iso(new Date()))].filter(Boolean).join('  •  ');
 
-  /* Lembar 1: semua transaksi. Baris 4-6 ringkasan, baris 8 kepala tabel. */
-  const H = 8, awal = H + 1, akhir = H + data.length;
+  /* Lembar 1: semua transaksi. Baris 4-7 ringkasan, baris 9 kepala tabel. */
+  const H = 9, awal = H + 1, akhir = H + data.length;
   const ws = wb.addWorksheet('Transaksi', { views:[{ state:'frozen', ySplit:H, showGridLines:false }], pageSetup:{ ...cetak, printTitlesRow:`${H}:${H}` } });
   [7, 26, 16, 28, 20, 20].forEach((w, i) => ws.getColumn(i + 1).width = w);
   judul(ws, 'Laporan Keuangan CatatSaku', sub, 6);
 
   const masuk = sumA(data.filter(isIn)), keluar = sumA(data.filter(t => !isIn(t)));
-  [['Total pemasukan', `SUM(E${awal}:E${akhir})`, masuk, WARNA.masuk],
+  // uang saku berlaku per periode, jadi selisihnya hanya memakai pengeluaran periode yang sedang berjalan
+  const p = period(iso(new Date()), money), ini = inPeriod(data, p);
+  const sisa = money.budget + sumA(ini.filter(isIn)) - sumA(ini.filter(t => !isIn(t)));
+  const tgl = x => `DATE(${x.split('-').map(Number).join(',')})`, kolB = `B${awal}:B${akhir}`;
+  const periodeIni = k => `SUMIFS(${k}${awal}:${k}${akhir},${kolB},">="&${tgl(p.st)},${kolB},"<"&${tgl(p.nx)})`;
+  [['Uang saku per periode', null, money.budget, WARNA.utama],
+   ['Total pemasukan', `SUM(E${awal}:E${akhir})`, masuk, WARNA.masuk],
    ['Total pengeluaran', `SUM(F${awal}:F${akhir})`, keluar, WARNA.keluar],
-   ['Selisih', 'C4-C5', masuk - keluar, WARNA.utama]].forEach(([label, formula, result, color], i) => {
+   ['Sisa uang saku', `C4+${periodeIni('E')}-${periodeIni('F')}`, sisa, sisa < 0 ? WARNA.keluar : WARNA.masuk]].forEach(([label, formula, result, color], i) => {
     const r = 4 + i;
     ws.mergeCells(r, 1, r, 2); ws.mergeCells(r, 3, r, 4);
-    ws.getCell(r, 1).value = label; ws.getCell(r, 3).value = { formula, result };
+    ws.getCell(r, 1).value = label; ws.getCell(r, 3).value = formula ? { formula, result } : result;
     gaya(ws.getCell(r, 1), { bold:true, fill:WARNA.belang });
     gaya(ws.getCell(r, 3), { bold:true, size:13, color, fmt:RUPIAH, align:'right' });
     ws.getRow(r).height = 22;
   });
+
+  ws.getCell('E7').value = `Uang saku + pemasukan − pengeluaran, periode ${fmtDate(p.st)} s.d. sebelum ${fmtDate(p.nx)}`;
+  ws.mergeCells('E7:F7');
+  gaya(ws.getCell('E7'), { size:9, color:'FF6B6B6B', border:false });
+  ws.getCell('E7').alignment = { vertical:'middle', wrapText:true, indent:1 };
+  ws.getRow(7).height = 30;
 
   kepala(ws, H, ['No', 'Tanggal', 'Jenis', 'Kategori', 'Pemasukan', 'Pengeluaran']);
   data.forEach((t, i) => {
@@ -104,7 +116,7 @@ async function exportExcel(){
   xlsxBusy = true; toast('Menyiapkan file Excel…');
   try {
     await loadExcelJS();
-    const buf = await buatExcel(window.ExcelJS, S.money.tx, S.user).xlsx.writeBuffer();
+    const buf = await buatExcel(window.ExcelJS, S.money, S.user).xlsx.writeBuffer();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
     a.download = 'catatsaku.xlsx'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
