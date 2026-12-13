@@ -1,7 +1,5 @@
 'use strict';
-/* State aplikasi (di memori), format tanggal/uang, state UI (U). */
 
-// Data hidup di memori saja. Sumber kebenarannya database, bukan peramban.
 const mk = () => ({ user:{name:'',nim:'',email:'',complete:false}, money:{ budget:0, resetDay:1, thr:20, remind:'19:00', lock:true, limit:0, tx:[], custom:[], last:BASE[0] } });
 let S = mk();
 let uid = null;
