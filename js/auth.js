@@ -176,7 +176,7 @@ function endSession(){
   sync.tx = new Map(); sync.set = ''; sync.fail = false;
   S = mk(); Object.assign(U, fresh(), { tab:'catat', range:'periode', fc:'', day:'', shown:0 });
   clearFx(); $$('.tab').forEach(e => e.innerHTML = '');
-  closeModal('m-profile');
+  closeModal('m-profile'); closeWarn();
   $('#loginForm').reset(); $('#resetForm').reset(); $('#newPassForm').reset(); $('#completeForm').reset();
   recovering = false; pending = null; setMode('masuk'); showView('login'); setAuthBusy(false);
   $('#login').classList.remove('hidden');
