@@ -1,5 +1,4 @@
 'use strict';
-/* Pengingat harian dan pergantian hari. */
 
 function reminderTick(){
   const d = iso(new Date());
