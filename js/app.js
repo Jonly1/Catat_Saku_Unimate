@@ -10,7 +10,7 @@ const hashError = !hashParams.get('error') ? '' :
     : 'Tautan tidak valid: ' + (hashParams.get('error_description') || hashParams.get('error'));
 if (hashError) history.replaceState(null, '', location.pathname + location.search);
 
-function openNewPass(){ $('#m-newpass').classList.remove('hidden'); setTimeout(() => $('#npPass').focus(), 50); }
+recovering = isRecovery && !hashError; // datang dari tautan reset di email
 
 paintTheme();
 enterFx($('#login'));
@@ -20,9 +20,12 @@ else {
   sb.auth.onAuthStateChange((ev, session) => {
     // jangan panggil API Supabase langsung di dalam callback ini, tunda dulu
     setTimeout(() => {
-      if (ev === 'PASSWORD_RECOVERY' || (isRecovery && ev === 'INITIAL_SESSION' && session)) openNewPass();
-      if (session && session.user) startSession(session.user);
-      else {
+      if (ev === 'PASSWORD_RECOVERY') recovering = true;
+      if (session && session.user){
+        // lewat tautan reset: tetap di layar login, tampilkan halaman "kata sandi baru" (belum masuk aplikasi)
+        if (recovering){ if (view !== 'newpass') showView('newpass'); setAuthBusy(false); return; }
+        startSession(session.user);
+      } else {
         if (uid) endSession();
         if (!starting){ setAuthBusy(false); if (ev === 'INITIAL_SESSION') authMsg(hashError); }
       }
