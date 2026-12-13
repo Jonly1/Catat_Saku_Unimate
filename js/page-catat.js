@@ -108,11 +108,12 @@ function saveTx(){
   if (!M.budget){ toast('Atur uang saku bulanan dulu.'); return go('atur'); }
   if (r.empty) return toast('Masukkan nominal lebih dari 0.');
   if (r.error) return toast(r.error);
-  const before = M.tx;
+  const before = M.tx, k0 = stats();
   M.tx = r.next;
   if (U.type === 'out') M.last = U.sel;
   save();
   const back = U.from, k = stats();
+  if (U.type === 'out') warnCheck(k0, k);
   Object.assign(U, fresh());
   if (back === 'riwayat') show('riwayat'); else keepScroll(renderCatat);
   toast(r.data.d < k.st ? 'Tersimpan di periode lalu.' : 'Tersimpan. Sisa ' + rp(k.saldo), before);
