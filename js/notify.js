@@ -43,7 +43,7 @@ const volLabel = () => getVol() ? getVol() + '%' : '0% (senyap)';
 function onVol(val){
   try { localStorage.setItem(VOL_KEY, String(Math.round(+val))); } catch(e){}
   ['#vv'].forEach(s => { const e = $(s); if (e) e.textContent = volLabel(); });
-  ['#sV', '#wVol'].forEach(s => { const e = $(s); if (e && e.value !== String(getVol())) e.value = getVol(); });
+  ['#sV'].forEach(s => { const e = $(s); if (e && e.value !== String(getVol())) e.value = getVol(); });
   if (curMaster) curMaster.gain.value = volGain();      // langsung berubah walau sirine sedang bunyi
 }
 function previewVol(){ unlockAudio(); playBeep(); }      // bunyi singkat saat slider dilepas
@@ -121,7 +121,6 @@ function warnNow(title, msg){
   $('#wTitle').textContent = title; $('#wMsg').textContent = msg;
   if ($('#warnBox').classList.contains('hidden')) wPrev = document.activeElement;
   $('#warnBox').classList.remove('hidden');
-  $('#wVol').value = getVol();
   setTimeout(() => $('#wOk').focus(), 30);
   playWarning();   // berulang terus sampai tombol Mengerti ditekan
   if (document.hidden) sysNotify(title, msg); // tab sedang tidak dilihat: kirim juga notifikasi sistem
