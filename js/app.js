@@ -12,6 +12,7 @@ if (hashError) history.replaceState(null, '', location.pathname + location.searc
 
 recovering = isRecovery && !hashError; // datang dari tautan reset di email
 
+setMode('masuk');
 paintTheme();
 enterFx($('#login'));
 if (!sb){ authMsg(NO_CFG); }
