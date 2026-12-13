@@ -2,12 +2,23 @@
 /* Login, daftar, Google, lupa kata sandi, sesi, profil, impor data lama. */
 
 /* ---------- Sesi & login ---------- */
-let starting = false, mode = 'masuk';
+let starting = false, mode = 'masuk', view = 'login', recovering = false;
 const back = () => location.protocol === 'file:' ? undefined : location.origin + location.pathname;
 const NO_CFG = 'Supabase belum dikonfigurasi. Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian KONFIGURASI SUPABASE pada file ini.';
 
-function authMsg(t, ok){ const e = $('#authMsg'); e.textContent = t || ''; e.className = 'note authmsg' + (t ? (ok ? ' ok' : ' bad') : ''); }
-function setAuthBusy(b){ $$('#loginForm button').forEach(x => x.disabled = b); }
+function authMsg(t, ok){ $$('.authmsg').forEach(e => { e.textContent = t || ''; e.className = 'note authmsg' + (t ? (ok ? ' ok' : ' bad') : ''); }); }
+function setAuthBusy(b){ $$('.login form button').forEach(x => x.disabled = b); }
+
+// Layar login punya tiga halaman: 'login', 'reset' (lupa kata sandi), 'newpass' (kata sandi baru dari tautan email)
+function showView(v){
+  view = v;
+  $('#loginForm').hidden = v !== 'login';
+  $('#resetForm').hidden = v !== 'reset';
+  $('#newPassForm').hidden = v !== 'newpass';
+  authMsg('');
+  if (v === 'reset'){ $('#rEmail').value = $('#lEmail').value.trim(); setTimeout(() => $('#rEmail').focus(), 50); }
+  if (v === 'newpass') setTimeout(() => $('#npPass').focus(), 50);
+}
 function setMode(m){
   mode = m;
   $$('#authTabs button').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.setAttribute('aria-selected', b.dataset.m === m); });
@@ -21,6 +32,7 @@ function authErr(e){
   const m = String(e && e.message || '').toLowerCase();
   if (m.includes('invalid login')) return 'Email atau kata sandi salah.';
   if (m.includes('not confirmed')) return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
+  if (m.includes('different from the old')) return 'Kata sandi baru harus berbeda dari yang lama.';
   if (m.includes('already registered')) return 'Email ini sudah terdaftar. Silakan masuk.';
   if (m.includes('rate limit') || (e && e.status === 429)) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
   if (m.includes('password')) return 'Kata sandi kurang kuat. Pakai minimal 8 karakter.';
@@ -55,23 +67,32 @@ async function googleLogin(){
   const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:back() } });
   if (error){ setAuthBusy(false); authMsg(authErr(error)); }
 }
-async function forgot(){
+async function sendReset(e){
+  e.preventDefault();
   if (!sb) return authMsg(NO_CFG);
-  const email = $('#lEmail').value.trim();
-  if (!email) return authMsg('Isi emailmu dulu di kolom Email.');
-  setAuthBusy(true);
+  const email = $('#rEmail').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return authMsg('Isi email yang valid.');
+  setAuthBusy(true); authMsg('');
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo:back() });
   setAuthBusy(false);
   if (error) authMsg(authErr(error));
-  else authMsg('Kalau email itu terdaftar, tautan atur ulang sudah dikirim (berlaku sekitar 1 jam). Klik sekali saja, dan cek folder spam.', true);
+  else authMsg('Jika email itu terdaftar, tautan reset sudah dikirim (berlaku sekitar 1 jam). Cek juga folder spam, lalu klik tautannya sekali saja.', true);
 }
 async function saveNewPass(e){
   e.preventDefault();
-  const p = $('#npPass').value;
-  if (p.length < 8) return toast('Kata sandi minimal 8 karakter.');
-  const { error } = await sb.auth.updateUser({ password:p });
-  if (error) return toast(authErr(error));
-  $('#npPass').value = ''; closeModal('m-newpass'); toast('Kata sandi diperbarui.');
+  const p = $('#npPass').value, p2 = $('#npPass2').value;
+  if (p.length < 8) return authMsg('Kata sandi minimal 8 karakter.');
+  if (p !== p2) return authMsg('Kata sandi dan pengulangannya tidak sama.');
+  setAuthBusy(true); authMsg('');
+  const { data, error } = await sb.auth.updateUser({ password:p });
+  if (error){ setAuthBusy(false); return authMsg(authErr(error)); }
+  recovering = false; $('#newPassForm').reset(); setAuthBusy(false); showView('login');
+  if (data && data.user) await startSession(data.user);
+  toast('Kata sandi berhasil diperbarui.');
+}
+async function cancelRecovery(){
+  recovering = false; $('#newPassForm').reset(); showView('login');
+  try { await sb.auth.signOut(); } catch(e){}
 }
 
 async function startSession(user){
@@ -100,8 +121,9 @@ function endSession(){
   sync.tx = new Map(); sync.set = ''; sync.fail = false;
   S = mk(); Object.assign(U, fresh(), { tab:'catat', range:'periode', fc:'', day:'', shown:0 });
   clearFx(); $$('.tab').forEach(e => e.innerHTML = '');
-  closeModal('m-profile'); closeModal('m-newpass');
-  $('#loginForm').reset(); setMode('masuk'); setAuthBusy(false);
+  closeModal('m-profile');
+  $('#loginForm').reset(); $('#resetForm').reset(); $('#newPassForm').reset();
+  recovering = false; setMode('masuk'); showView('login'); setAuthBusy(false);
   $('#login').classList.remove('hidden');
 }
 function enter(){ $('#login').classList.add('hidden'); go('catat'); }
