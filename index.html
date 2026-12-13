@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/dark.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/warn.css">
 </head>
 <body>
 <div class="shell" id="shell">
@@ -110,6 +111,15 @@
     <form method="dialog"><button value="" autofocus>Batal</button><button class="yes" id="askYes" value="ya"></button></form>
   </dialog>
 
+  <div class="warnbox hidden" id="warnBox" role="alertdialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wMsg">
+    <div class="warncard">
+      <div class="wic" aria-hidden="true">⚠️</div>
+      <h2 id="wTitle"></h2>
+      <p id="wMsg"></p>
+      <button class="btn" id="wOk" type="button" onclick="closeWarn()">Mengerti</button>
+    </div>
+  </div>
+
   <div class="modal hidden" id="m-profile" onclick="if(event.target===this)closeModal('m-profile')"><div class="sheet" data-lenis-prevent>
     <div class="hd"><h3>Profil saya</h3><button class="x" type="button" onclick="closeModal('m-profile')" aria-label="Tutup">✕</button></div>
     <form class="f" onsubmit="saveProfile(event)">
@@ -135,6 +145,7 @@
 <script src="js/calc.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/notify.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/components.js"></script>
