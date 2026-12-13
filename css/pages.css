@@ -1,5 +1,3 @@
-/* Halaman Catat, Ringkasan, Riwayat, Pengaturan. */
-/* Catat */
 .cols{display:flex;flex-direction:column;gap:18px}
 .col-top,.col-list,.col-form{display:flex;flex-direction:column;gap:16px;min-width:0}
 .col-form{background:#fff;border-radius:28px;padding:16px}
@@ -27,7 +25,6 @@
 .toast{display:flex;align-items:center;gap:12px;width:max-content}
 .toast.act{pointer-events:auto}
 .toast button{border:0;background:#fff;color:var(--dark);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.74rem}
-/* Ringkasan & riwayat */
 .week7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:140px}
 .week7 button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:.66rem;color:var(--mut)}
 .week7 i{display:block;width:70%;max-width:34px;min-height:6px;border-radius:10px;background:var(--line);transition:height .4s}
@@ -36,7 +33,6 @@
 .week7 button.on{color:var(--ink);font-weight:700}
 .sumrow{display:block;width:100%;border:0;background:none;text-align:left;padding:0}
 .chips .pill{flex:none}
-/* Pengaturan */
 .chk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;cursor:pointer}
 .chk small{display:block;font-weight:400;color:var(--mut);margin-top:3px;line-height:1.4}
 .chk input{appearance:none;width:52px;min-height:0;height:30px;flex:none;border:0;border-radius:99px;padding:0;background:var(--line);position:relative;cursor:pointer;transition:background .2s}
