@@ -17,3 +17,4 @@
 [data-theme=dark] .authmsg.bad{color:#FF8DA8}
 [data-theme=dark] .authmsg.ok{color:#7EE0A0}
 input:disabled{opacity:.65;cursor:not-allowed}
+#m-newpass{z-index:60}
