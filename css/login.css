@@ -19,3 +19,5 @@
 input:disabled{opacity:.65;cursor:not-allowed}
 .login .vt{margin:0;font-size:1.15rem;font-weight:800;text-align:center}
 .login .vs{text-align:center;margin:-4px 0 2px}
+.login .sw{text-align:center;margin:0}
+.login .sw .link{display:inline;padding:0 0 0 4px;font-weight:800;text-decoration:underline}
