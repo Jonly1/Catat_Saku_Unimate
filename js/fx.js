@@ -1,7 +1,5 @@
 'use strict';
-/* Animasi: Lenis, GSAP ScrollTrigger, Motion. */
 
-/* ---------- Animasi: Lenis, GSAP ScrollTrigger, Motion ---------- */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = !calm && !!(window.gsap && window.ScrollTrigger);
 const hasMotion = !calm && !!window.Motion;
@@ -47,7 +45,6 @@ function splitWords(el){
   }
   return el.querySelectorAll('.w>span');
 }
-// judul muncul per kata saat masuk layar
 function titleFx(root){
   if (!hasGsap) return;
   root.querySelectorAll('h1, h2, .panel h3').forEach(h => {
@@ -57,7 +54,6 @@ function titleFx(root){
       scrollTrigger:{ trigger:h, scroller:'#scroll', start:'top 98%', once:true } }));
   });
 }
-// kartu masuk dan efek hover dari Motion
 function cardFx(root){
   if (!hasMotion) return;
   root.querySelectorAll('.hero, .stat, .col-form, .panel, .item, .day').forEach((el, i) => {
