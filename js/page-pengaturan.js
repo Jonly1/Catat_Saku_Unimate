@@ -29,7 +29,9 @@ function renderAtur(){
     <div class="panel f"><h3 style="margin:0">🔔 Peringatan</h3>
       <div><label for="sT">Ingatkan saat sisa saldo tinggal <b id="tv">${M.thr}%</b></label><input id="sT" type="range" min="1" max="100" value="${M.thr}" oninput="document.getElementById('tv').textContent=this.value+'%'"></div>
       <div><label for="sR">Jam pengingat harian</label><input id="sR" type="time" value="${esc(M.remind)}"></div>
-      <button class="btn ghost" type="button" onclick="askNotif()">Aktifkan notifikasi</button>
+      <label class="chk"><span>🔔 Notifikasi peringatan<small id="nSub">${notifSub()}</small></span><input id="sN" type="checkbox" role="switch" onchange="toggleNotif(this)" ${notifOn() ? 'checked' : ''}></label>
+      <button class="btn ghost" type="button" onclick="testWarn()">🔊 Tes peringatan dan suara</button>
+      <p class="note">Saklar ini langsung berlaku di perangkat ini, tanpa menunggu tombol Simpan. Suara baru bisa bunyi setelah kamu menyentuh halaman ini sekali.</p>
     </div>
     <button class="btn" type="submit">Simpan pengaturan</button></form>
     <button class="btn ghost" onclick="exportCsv()">📄 Ekspor CSV</button>
@@ -49,10 +51,6 @@ function saveSet(e){
   M.budget = b; M.resetDay = resetDay; M.lock = $('#sL').checked; M.limit = digits($('#sM').value);
   M.thr = Math.min(100, Math.max(1, +$('#sT').value || 20)); M.remind = $('#sR').value || '19:00';
   save(); show('catat'); toast('Pengaturan tersimpan.');
-}
-function askNotif(){
-  if (!('Notification' in window)) return toast('Peramban ini tidak mendukung notifikasi.');
-  Notification.requestPermission().then(p => toast(p === 'granted' ? 'Notifikasi aktif.' : 'Izin notifikasi ditolak.'));
 }
 function exportCsv(){
   if (!S.money.tx.length) return toast('Belum ada transaksi untuk diekspor.');
