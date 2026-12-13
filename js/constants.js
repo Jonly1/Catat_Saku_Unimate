@@ -1,5 +1,4 @@
 'use strict';
-/* Ikon navigasi, daftar kategori, warna, nama hari/bulan, ilustrasi hero. */
 
 const P = {
   catat:'<path d="M12 5v14M5 12h14"/>',
