@@ -63,7 +63,7 @@ async function forgot(){
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo:back() });
   setAuthBusy(false);
   if (error) authMsg(authErr(error));
-  else authMsg('Kalau email itu terdaftar, tautan atur ulang kata sandi sudah dikirim.', true);
+  else authMsg('Kalau email itu terdaftar, tautan atur ulang sudah dikirim (berlaku sekitar 1 jam). Klik sekali saja, dan cek folder spam.', true);
 }
 async function saveNewPass(e){
   e.preventDefault();
