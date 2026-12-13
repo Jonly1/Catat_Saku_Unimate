@@ -1,5 +1,5 @@
 'use strict';
-/* Halaman Pengaturan (uang saku, batas harian, ekspor CSV, hapus data). */
+/* Halaman Pengaturan (uang saku, batas harian, ekspor Excel, hapus data). */
 
 /* ---------- ATUR ---------- */
 const money = v => v ? (+v).toLocaleString('id-ID') : '';
@@ -35,7 +35,7 @@ function renderAtur(){
       <p class="note">Saklar dan volume langsung berlaku di perangkat ini, tanpa menunggu tombol Simpan. Saat peringatan muncul, suara dan getar berbunyi terus sampai kamu menekan Mengerti. Suara baru bisa bunyi setelah kamu menyentuh halaman ini sekali.</p>
     </div>
     <button class="btn" type="submit">Simpan pengaturan</button></form>
-    <button class="btn ghost" onclick="exportCsv()">📄 Ekspor CSV</button>
+    <button class="btn ghost" onclick="exportExcel()">📊 Ekspor Excel</button>
     <button class="btn danger" onclick="wipeMoney()">🗑️ Hapus semua data uang</button>
     <p class="note">Data tersimpan di akunmu (${esc(S.user.email)}) dan ikut muncul di perangkat lain saat kamu masuk.</p>`;
   setHint();
@@ -52,13 +52,6 @@ function saveSet(e){
   M.budget = b; M.resetDay = resetDay; M.lock = $('#sL').checked; M.limit = digits($('#sM').value);
   M.thr = Math.min(100, Math.max(1, +$('#sT').value || 20)); M.remind = $('#sR').value || '19:00';
   save(); show('catat'); toast('Pengaturan tersimpan.');
-}
-function exportCsv(){
-  if (!S.money.tx.length) return toast('Belum ada transaksi untuk diekspor.');
-  const csv = 'tanggal,jenis,kategori,nominal\n' + S.money.tx.slice().sort((a,b) => a.d.localeCompare(b.d)).map(t => `${t.d},${isIn(t) ? 'pemasukan' : 'pengeluaran'},"${String(t.c).replace(/^[=+\-@]/, "'$&").replace(/"/g,'""')}",${t.a}`).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type:'text/csv' }));
-  a.download = 'catatsaku.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 async function wipeMoney(){
   if (!await ask('Hapus data uang saku?', 'Semua transaksi dan pengaturan uang saku di akunmu akan dihapus. Tidak bisa dibatalkan.')) return;
