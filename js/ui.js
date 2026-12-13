@@ -1,7 +1,5 @@
 'use strict';
-/* Utilitas UI: toast, dialog konfirmasi, modal, pindah tab. */
 
-/* ---------- Util UI ---------- */
 let tt;
 function toast(m, undo){
   const e = $('#toast'); e.textContent = m; e.classList.toggle('act', !!undo);
