@@ -1,10 +1,7 @@
-/* Navigasi bawah, modal, toast. */
-/* Bottom nav */
 .nav{margin:6px 18px calc(16px + env(safe-area-inset-bottom));background:var(--dark);border-radius:999px;padding:6px;display:flex;justify-content:space-between;flex:none}
 .nav button{width:58px;height:58px;border-radius:50%;border:0;background:none;color:#cfcde0;display:grid;place-items:center;transition:.2s}
 .nav button.on{background:#fff;color:var(--dark)}
 
-/* Modal */
 .modal{position:absolute;inset:0;background:rgba(21,20,31,.5);display:flex;align-items:flex-end;z-index:30}
 .sheet{background:#fff;width:100%;border-radius:32px 32px 0 0;padding:20px 20px 26px;max-height:92%;overflow:auto;animation:in .25s}
 .sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
