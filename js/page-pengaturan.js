@@ -1,7 +1,5 @@
 'use strict';
-/* Halaman Pengaturan (uang saku, batas harian, ekspor Excel, hapus data). */
 
-/* ---------- ATUR ---------- */
 const money = v => v ? (+v).toLocaleString('id-ID') : '';
 const digits = v => +String(v).replace(/\D/g,'').slice(0,9);
 function onMoney(el){ el.value = money(digits(el.value)); setHint(); }
