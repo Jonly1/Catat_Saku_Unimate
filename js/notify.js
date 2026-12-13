@@ -1,14 +1,11 @@
 'use strict';
-/* Notifikasi peringatan: saklar aktif/nonaktif, layar peringatan besar, suara sirine, notifikasi sistem. */
 
-/* ---------- Saklar (disimpan per akun, di perangkat ini) ---------- */
 const NOTIF_KEY = 'catatsaku.notif';
 const nKey = () => NOTIF_KEY + '.' + (uid || '');
 function notifOn(){
   let v = null; try { v = localStorage.getItem(nKey()); } catch(e){}
   if (v === '1') return true;
   if (v === '0') return false;
-  // belum pernah diatur: ikut perilaku lama (aktif kalau izin notifikasi sudah diberikan)
   return 'Notification' in window && Notification.permission === 'granted';
 }
 function setNotif(on){ try { localStorage.setItem(nKey(), on ? '1' : '0'); } catch(e){} }
@@ -32,23 +29,21 @@ async function toggleNotif(el){
   const sub = $('#nSub'); if (sub) sub.textContent = notifSub();
 }
 
-/* ---------- Volume (disimpan di perangkat ini, karena volume tiap perangkat beda) ---------- */
 const VOL_KEY = 'catatsaku.vol';
 function getVol(){
   let v = NaN; try { v = parseInt(localStorage.getItem(VOL_KEY), 10); } catch(e){}
   return Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : 50;
 }
-const volGain = () => getVol() / 100 * 0.8;           // 0% = senyap, 100% = paling keras
+const volGain = () => getVol() / 100 * 0.8;           
 const volLabel = () => getVol() ? getVol() + '%' : '0% (senyap)';
 function onVol(val){
   try { localStorage.setItem(VOL_KEY, String(Math.round(+val))); } catch(e){}
   ['#vv'].forEach(s => { const e = $(s); if (e) e.textContent = volLabel(); });
   ['#sV'].forEach(s => { const e = $(s); if (e && e.value !== String(getVol())) e.value = getVol(); });
-  if (curMaster) curMaster.gain.value = volGain();      // langsung berubah walau sirine sedang bunyi
+  if (curMaster) curMaster.gain.value = volGain();     
 }
-function previewVol(){ unlockAudio(); playBeep(); }      // bunyi singkat saat slider dilepas
+function previewVol(){ unlockAudio(); playBeep(); }      
 
-/* ---------- Suara peringatan (Web Audio, tanpa file) ---------- */
 let actx = null, curMaster = null, sirenStop = null, sirenToken = 0;
 function unlockAudio(){
   try {
@@ -57,11 +52,9 @@ function unlockAudio(){
     if (actx.state === 'suspended') actx.resume();
   } catch(e){}
 }
-// Peramban baru mengizinkan suara setelah pengguna menyentuh halaman sekali, jadi siapkan sejak sentuhan pertama
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, unlockAudio, { passive:true }));
 
-const STEP = 0.3, VIB = [300, 120, 300, 120, 300, 700];  // pola getar 1,84 detik, diulang terus
-// Satu bunyi pendek (tanda aktif / contoh volume)
+const STEP = 0.3, VIB = [300, 120, 300, 120, 300, 700];  
 function playBeep(){
   if (!actx || volGain() <= 0) return;
   const go = () => {
@@ -74,7 +67,6 @@ function playBeep(){
   };
   if (actx.state === 'running') go(); else actx.resume().then(go).catch(() => {});
 }
-// Sirine tanpa henti: dijadwalkan beberapa detik ke depan, terus diperpanjang sampai stopWarning()
 function startSiren(){
   const o = actx.createOscillator(), g = actx.createGain(), m = actx.createGain();
   o.type = 'square'; o.connect(g); g.connect(m); m.connect(actx.destination);
@@ -83,7 +75,7 @@ function startSiren(){
   let next = actx.currentTime + 0.05, i = 0;
   const fill = () => {
     while (next < actx.currentTime + 3){
-      o.frequency.setValueAtTime(i % 2 ? 640 : 960, next);   // nada tinggi dan rendah bergantian, seperti alarm
+      o.frequency.setValueAtTime(i % 2 ? 640 : 960, next);   
       g.gain.setValueAtTime(0.0001, next);
       g.gain.linearRampToValueAtTime(1, next + 0.03);
       g.gain.setValueAtTime(1, next + STEP - 0.06);
@@ -115,15 +107,14 @@ function stopWarning(){
   if (sirenStop){ const f = sirenStop; sirenStop = null; f(); }
 }
 
-/* ---------- Layar peringatan besar ---------- */
 let wPrev = null;
 function warnNow(title, msg){
   $('#wTitle').textContent = title; $('#wMsg').textContent = msg;
   if ($('#warnBox').classList.contains('hidden')) wPrev = document.activeElement;
   $('#warnBox').classList.remove('hidden');
   setTimeout(() => $('#wOk').focus(), 30);
-  playWarning();   // berulang terus sampai tombol Mengerti ditekan
-  if (document.hidden) sysNotify(title, msg); // tab sedang tidak dilihat: kirim juga notifikasi sistem
+  playWarning();   
+  if (document.hidden) sysNotify(title, msg); 
 }
 function closeWarn(){
   $('#warnBox').classList.add('hidden'); stopWarning();
@@ -134,15 +125,13 @@ function sysNotify(title, body){
   try {
     const n = new Notification('⚠️ ' + title, { body, tag:'catatsaku-warn', renotify:true, requireInteraction:true, vibrate:[300, 120, 300, 120, 300] });
     n.onclick = () => { window.focus(); n.close(); };
-  } catch(e){} // sebagian peramban HP hanya mengizinkan lewat service worker
+  } catch(e){} 
 }
 function testWarn(){
   unlockAudio();
   warnNow('Tes peringatan', 'Beginilah tampilan dan suara peringatan saat saldomu menipis. Kalau tidak ada suara, cek volume dan pastikan perangkat tidak dalam mode senyap.');
 }
 
-/* ---------- Kapan peringatan muncul ---------- */
-// tingkat bahaya: 0 aman, 1 jatah harian terlewati, 2 saldo menipis, 3 saldo habis
 function dangerLevel(k){
   const M = S.money;
   if (!(M.budget > 0)) return 0;
@@ -151,7 +140,6 @@ function dangerLevel(k){
   if (k.hari > k.jatah) return 1;
   return 0;
 }
-// dipanggil setelah mencatat pengeluaran: hanya bunyi saat keadaan BARU memburuk, supaya tidak berisik terus
 function warnCheck(before, after){
   if (!notifOn()) return;
   const a = dangerLevel(before), b = dangerLevel(after);
