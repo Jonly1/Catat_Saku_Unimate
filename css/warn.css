@@ -1,4 +1,3 @@
-/* Layar peringatan besar (saldo menipis, jatah terlewati, pengingat). */
 .warnbox{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(90,0,20,.9);animation:warnBg 1.2s ease-in-out infinite}
 .warncard{background:#fff;color:#2A0A14;width:min(440px,100%);border-radius:32px;padding:28px 22px 22px;text-align:center;border:6px solid #E5173F;box-shadow:0 0 0 6px rgba(229,23,63,.35),0 30px 60px -20px rgba(0,0,0,.6);display:grid;gap:12px}
 .warncard .wic{font-size:4.6rem;line-height:1;animation:warnShake .7s ease-in-out infinite}
