@@ -1,4 +1,3 @@
-/* Dasar: variabel warna, reset, kerangka layar, tab. */
 :root{--ink:#16151F;--mut:#7A7890;--bg:#F5F5F8;--lav:#E7DFFF;--pur:#B09CF8;--ora:#FDBA5A;--blu:#A9C9FB;--pnk:#F4A9EF;--grn:#B7E8C4;--dark:#15141F;--line:#E3E1EE;--warn:#D6335A}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden],.hidden{display:none!important}
