@@ -69,8 +69,12 @@ async function loadAll(user){
   }
   const meta = user.user_metadata || {}, next = mk(), s = st.data;
   const email = user.email || '';
-  next.user = { email, name:(pf.data?.name || meta.name || meta.full_name || email.split('@')[0] || 'Mahasiswa').trim(), nim:(pf.data?.nim || meta.nim || '').trim() };
+  const realName = (pf.data?.name || meta.name || meta.full_name || '').trim();
+  const nim = (pf.data?.nim || meta.nim || '').trim();
+  // "lengkap" = nama asli dan NIM sudah terisi. Akun Google baru belum punya NIM, jadi wajib melengkapi dulu.
+  next.user = { email, name:realName || email.split('@')[0] || 'Mahasiswa', nim, complete:!!(realName && nim), prefName:realName };
   if (s) Object.assign(next.money, { budget:+s.budget, resetDay:+s.reset_day, thr:+s.thr, remind:s.remind || '19:00', lock:!!s.daily_lock, limit:+s.daily_limit, custom:Array.isArray(s.custom) ? s.custom : [], last:s.last_cat || BASE[0] });
   next.money.tx = rows.map(r => ({ id:Number(r.id), type:r.type, c:r.category, a:Number(r.amount), d:r.tx_date }));
-  return { next, hasSet:!!s };
+  const rowStale = !!(realName && nim) && (!pf.data || pf.data.name !== realName || pf.data.nim !== nim);
+  return { next, hasSet:!!s, rowStale };
 }
