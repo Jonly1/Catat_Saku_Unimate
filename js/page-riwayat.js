@@ -1,7 +1,5 @@
 'use strict';
-/* Halaman Riwayat. */
 
-/* ---------- RIWAYAT ---------- */
 function renderRiwayat(){
   const k = stats(), base = U.range === 'periode' ? k.tx : S.money.tx;
   const used = [...new Set(base.map(t => t.c))];
