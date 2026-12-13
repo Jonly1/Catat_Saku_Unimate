@@ -8,7 +8,7 @@ function reminderTick(){
   const M = S.money;
   let last = ''; try { last = localStorage.getItem('catatsaku.notified') || ''; } catch(e){}
   if (M.budget > 0 && !M.tx.some(t => t.d === d) && nowHM() >= M.remind && last !== d){
-    warnNow('Pengingat harian', 'Sudah catat pengeluaran hari ini? Catat sekarang supaya saldomu tetap akurat.', 2);
+    warnNow('Pengingat harian', 'Sudah catat pengeluaran hari ini? Catat sekarang supaya saldomu tetap akurat.');
     try { localStorage.setItem('catatsaku.notified', d); } catch(e){}
   }
 }
