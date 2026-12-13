@@ -10,6 +10,4 @@
 @media (prefers-reduced-motion:reduce){.warnbox,.warncard .wic{animation:none}}
 [data-theme=dark] .warncard{background:#26141B;color:#FFE1E8}
 [data-theme=dark] .warncard h2{color:#FF8DA8}
-.warncard .wvol{display:flex;align-items:center;gap:10px;margin:2px 4px 0}
-.warncard .wvol input{flex:1;min-height:0}
 .warncard .whint{font-size:.78rem;font-weight:600;opacity:.75}
