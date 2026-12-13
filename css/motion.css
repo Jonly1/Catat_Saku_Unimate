@@ -1,5 +1,3 @@
-/* Kelas bantu animasi (GSAP / Lenis / Motion). */
-/* Animasi: hanya aktif kalau pustaka berhasil dimuat */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .w>span{display:inline-block;will-change:transform}
 .has-fx .tab,.has-fx .item{animation:none}
