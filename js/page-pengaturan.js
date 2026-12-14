@@ -33,6 +33,7 @@ function renderAtur(){
       <p class="note">Saklar dan volume langsung berlaku di perangkat ini, tanpa menunggu tombol Simpan. Saat peringatan muncul, suara dan getar berbunyi terus sampai kamu menekan Mengerti. Suara baru bisa bunyi setelah kamu menyentuh halaman ini sekali.</p>
     </div>
     <button class="btn" type="submit">Simpan pengaturan</button></form>
+    <button class="btn ghost" onclick="startTour()">🧭 Lihat tur lagi</button>
     <button class="btn ghost" onclick="exportExcel()">📊 Ekspor Excel</button>
     <button class="btn danger" onclick="wipeMoney()">🗑️ Hapus semua data uang</button>
     <p class="note">Data tersimpan di akunmu (${esc(S.user.email)}) dan ikut muncul di perangkat lain saat kamu masuk.</p>`;
@@ -53,5 +54,5 @@ function saveSet(e){
 }
 async function wipeMoney(){
   if (!await ask('Hapus data uang saku?', 'Semua transaksi dan pengaturan uang saku di akunmu akan dihapus. Tidak bisa dibatalkan.')) return;
-  S.money = mk().money; Object.assign(U, fresh()); save(); renderAtur(); toast('Data uang dihapus.');
+  S.money = mk().money; Object.assign(U, fresh()); save(); if (S.goal && await saveMeta({ goal:null })) S.goal = null; renderAtur(); toast('Data uang dihapus.');
 }
