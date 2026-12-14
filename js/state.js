@@ -1,6 +1,6 @@
 'use strict';
 
-const mk = () => ({ user:{name:'',nim:'',email:'',complete:false}, money:{ budget:0, resetDay:1, thr:20, remind:'19:00', lock:true, limit:0, tx:[], custom:[], last:BASE[0] } });
+const mk = () => ({ goal:null, toured:false, user:{name:'',nim:'',email:'',complete:false}, money:{ budget:0, resetDay:1, thr:20, remind:'19:00', lock:true, limit:0, tx:[], custom:[], last:BASE[0] } });
 let S = mk();
 let uid = null;
 
