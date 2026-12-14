@@ -39,7 +39,7 @@ function setMode(m){
   authMsg('');
 }
 function authErr(e){
-  console.error('Auth error:', e); 
+  console.error('Auth error:', e);
   const m = String(e && e.message || '').toLowerCase();
   if (m.includes('error sending') || m.includes('smtp') || (e && e.code === 'unexpected_failure')) return 'Server gagal mengirim email. Cek pengaturan SMTP di Supabase (username, SMTP key, dan alamat pengirim).';
   if (m.includes('invalid login')) return 'Email atau kata sandi salah. Belum punya akun? Pilih tab "Daftar" dulu.';
@@ -49,7 +49,6 @@ function authErr(e){
   if (m.includes('rate limit') || (e && e.status === 429)) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
   if (m.includes('password')) return 'Kata sandi kurang kuat. Pakai minimal 8 karakter.';
   if (m.includes('not authorized')) return 'Email ini belum diizinkan oleh Supabase. Biasanya SMTP sendiri belum aktif atau belum tersimpan (Authentication > Emails > SMTP Settings).';
-  // pesan asli ditampilkan supaya penyebabnya bisa dilacak
   const detail = (e && (e.message || e.msg)) ? String(e.message || e.msg).slice(0, 140) : 'tidak diketahui';
   return 'Terjadi kesalahan: ' + detail + (e && (e.code || e.status) ? ' [' + (e.code || e.status) + ']' : '');
 }
@@ -70,7 +69,7 @@ async function doAuth(e){
     if (error){ setAuthBusy(false); return authMsg(authErr(error)); }
     if (data.user && data.user.identities && !data.user.identities.length){ setAuthBusy(false); return authMsg('Email ini sudah terdaftar. Silakan masuk.'); }
     if (!data.session){ setAuthBusy(false); setMode('masuk'); authMsg('Pendaftaran berhasil. Klik tautan konfirmasi di emailmu, lalu masuk.', true); }
-    return; 
+    return;
   }
   setAuthBusy(true); authMsg('');
   const { error } = await sb.auth.signInWithPassword({ email, password:pass });
@@ -113,7 +112,7 @@ async function cancelRecovery(){
 
 async function startSession(user){
   if (starting || uid === user.id) return;
-  if (pending && pending.user.id === user.id) return; 
+  if (pending && pending.user.id === user.id) return;
   starting = true; setAuthBusy(true); authMsg('Memuat data…', true);
   try {
     const { next, hasSet, rowStale } = await loadAll(user);
@@ -142,6 +141,7 @@ async function finishSession(user, next, hasSet){
   if (!hasSet) save();
   await offerImport();
   toast(`Selamat datang, ${S.user.name.split(' ')[0]}!`);
+  if (uid && !S.toured && !S.money.budget && !S.money.tx.length) startTour();
 }
 async function saveComplete(e){
   e.preventDefault();
@@ -170,7 +170,7 @@ function endSession(){
   sync.tx = new Map(); sync.set = ''; sync.fail = false;
   S = mk(); Object.assign(U, fresh(), { tab:'catat', range:'periode', fc:'', day:'', shown:0 });
   clearFx(); $$('.tab').forEach(e => e.innerHTML = '');
-  closeModal('m-profile'); closeWarn();
+  closeModal('m-profile'); closeWarn(); closeTour(); goalEdit = false;
   $('#loginForm').reset(); $('#resetForm').reset(); $('#newPassForm').reset(); $('#completeForm').reset();
   recovering = false; pending = null; setMode('masuk'); showView('login'); setAuthBusy(false);
   $('#login').classList.remove('hidden');
