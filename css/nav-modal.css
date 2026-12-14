@@ -1,0 +1,11 @@
+.nav{margin:6px 18px calc(16px + env(safe-area-inset-bottom));background:var(--dark);border-radius:999px;padding:6px;display:flex;justify-content:space-between;flex:none}
+.nav button{width:58px;height:58px;border-radius:50%;border:0;background:none;color:#cfcde0;display:grid;place-items:center;transition:.2s}
+.nav button.on{background:#fff;color:var(--dark)}
+
+.modal{position:absolute;inset:0;background:rgba(21,20,31,.5);display:flex;align-items:flex-end;z-index:30}
+.sheet{background:#fff;width:100%;border-radius:32px 32px 0 0;padding:20px 20px 26px;max-height:92%;overflow:auto;animation:in .25s}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet .hd h3{font-size:1.05rem}
+.x{border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:1rem}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(8px);background:var(--dark);color:#fff;padding:11px 16px;border-radius:16px;font-size:.78rem;font-weight:600;max-width:88%;text-align:center;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}

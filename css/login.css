@@ -1,0 +1,20 @@
+.login{position:absolute;inset:0;z-index:40;background:linear-gradient(160deg,#B9A8FA,#E7DFFF 55%,#FFE2B0);display:flex;flex-direction:column;justify-content:center;padding:26px;gap:22px;overflow:auto}
+.login .card{background:#fff;border-radius:30px;padding:22px;box-shadow:0 24px 40px -24px rgba(60,30,140,.5)}
+.login h1{font-size:2rem;font-weight:800;letter-spacing:-.03em}
+.login .sub{color:#3a3360;font-size:.85rem;margin-top:6px}
+.login .seg{background:var(--bg)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.75rem}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:0}
+.login .link{text-align:center;justify-self:center}
+.authmsg{min-height:1.2em;text-align:center}
+.authmsg.bad{color:var(--warn);font-weight:600}
+.authmsg.ok{color:#1B6B36;font-weight:600}
+[data-theme=dark] .login .seg{background:var(--bg)}
+[data-theme=dark] .authmsg.bad{color:#FF8DA8}
+[data-theme=dark] .authmsg.ok{color:#7EE0A0}
+input:disabled{opacity:.65;cursor:not-allowed}
+.login .vt{margin:0;font-size:1.15rem;font-weight:800;text-align:center}
+.login .vs{text-align:center;margin:-4px 0 2px}
+.login .sw{text-align:center;margin:0}
+.login .sw .link{display:inline;padding:0 0 0 4px;font-weight:800;text-decoration:underline}
