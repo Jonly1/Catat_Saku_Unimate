@@ -18,6 +18,7 @@ function renderCatat(){
       ${has ? '' : '<button class="chip-btn" onclick="go(\'atur\')">Atur uang saku</button>'}</div>
       <div class="ring" style="--p:${has ? pct : 0};--c:${over || locked ? 'var(--warn)' : 'var(--dark)'}"><div><b>${has ? pct : 0}%</b><small>terpakai</small></div></div></div>
     <div class="stats">${stat('var(--pur)', 'Sisa saldo', rp(has ? Math.max(0, k.saldo) : 0))}${stat('var(--ora)', 'Terpakai', rp(k.used))}${stat('var(--blu)', 'Hari ke reset', k.days + ' hari')}</div>
+    ${insightStrip()}
     ${has && k.saldo < 0 ? `<div class="alert warn" role="alert">Ada catatan lama yang melebihi uang saku sebesar ${rp(-k.saldo)}. Ubah atau hapus di Riwayat.</div>` : has && k.saldo <= k.total * M.thr / 100 ? `<div class="alert warn" role="alert">${k.saldo ? 'Saldo menipis: sisa ' + rp(k.saldo) : 'Uang saku periode ini sudah habis'}.</div>` : ''}
   </div>
   <div class="col-form f">
@@ -49,7 +50,6 @@ function countUp(el, to){
   const step = now => { const u = Math.min(1, (now - t0) / 500); el.textContent = rp(from + (to - from) * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-// satu aturan untuk pratinjau dan tombol Simpan
 function draft(){
   const M = S.money, n = +U.amt, today = iso(new Date()), d = U.date || today;
   if (!M.budget) return { error:'Atur uang saku bulanan dulu di Pengaturan.' };
