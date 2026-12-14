@@ -71,6 +71,9 @@ async function loadAll(user){
   next.user = { email, name:realName || email.split('@')[0] || 'Mahasiswa', nim, complete:!!(realName && nim), prefName:realName };
   if (s) Object.assign(next.money, { budget:+s.budget, resetDay:+s.reset_day, thr:+s.thr, remind:s.remind || '19:00', lock:!!s.daily_lock, limit:+s.daily_limit, custom:Array.isArray(s.custom) ? s.custom : [], last:s.last_cat || BASE[0] });
   next.money.tx = rows.map(r => ({ id:Number(r.id), type:r.type, c:r.category, a:Number(r.amount), d:r.tx_date }));
+  const g = meta.goal;
+  next.goal = g && typeof g.name === 'string' && +g.amount > 0 && /^\d{4}-\d{2}-\d{2}$/.test(g.since) ? { name:g.name.slice(0,30), amount:+g.amount, since:g.since } : null;
+  next.toured = !!meta.toured;
   const rowStale = !!(realName && nim) && (!pf.data || pf.data.name !== realName || pf.data.nim !== nim);
   return { next, hasSet:!!s, rowStale };
 }
