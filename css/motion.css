@@ -1,6 +1,0 @@
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.w>span{display:inline-block;will-change:transform}
-.has-fx .tab,.has-fx .item{animation:none}
-.has-fx :is(.tile,.pill,.quick button,.btn,.item,.stat){transition:background .2s,border-color .2s,color .2s,filter .2s}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis [data-lenis-prevent]{overscroll-behavior:contain}
